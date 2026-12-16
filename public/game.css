@@ -1,0 +1,205 @@
+:root {
+    --bg: #14213d;
+    --panel: #1f3158;
+    --square: #2e4678;
+    --square-hover: #3d5a96;
+    --text: #f5f7ff;
+    --muted: #9fb0d6;
+    --accent: #ff5fa2;
+    --accent-text: #14213d;
+    --o-color: #5eead4;
+    --danger: #ff6b6b;
+    --board-size: min(88vw, 60vh, 420px);
+}
+
+[hidden] {
+    display: none;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 9vw, 3.8rem);
+    font-weight: 700;
+    color: #FFF;
+}
+
+p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.2rem;
+}
+
+#error {
+    color: var(--danger);
+    min-height: 1.2em;
+}
+
+button {
+    font: inherit;
+    font-weight: 600;
+    min-width: 240px;
+    min-height: 60px;
+    padding: 14px 32px;
+    font-size: 1.25rem;
+    color: var(--accent-text);
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--o-color);
+    outline-offset: 3px;
+}
+
+#hosting:not([hidden]),
+#joining:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: min(100%, 460px);
+    padding: 32px 24px;
+    background: var(--panel);
+    border-radius: 15px;
+}
+
+#gameCode {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 6px 14px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--o-color);
+    background: var(--bg);
+    border-radius: 8px;
+}
+
+input[type="text"] {
+    width: 100%;
+    font: inherit;
+    font-size: 1.4rem;
+    text-align: center;
+    color: var(--text);
+    background: var(--bg);
+    border: 2px solid var(--square);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+input[type="text"]::placeholder {
+    color: var(--muted);
+}
+
+input[type="text"]:focus {
+    border-color: var(--o-color);
+}
+
+#game:not([hidden]) {
+    display: flex;
+    justify-content: center;
+}
+
+#container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    width: var(--board-size);
+    height: var(--board-size);
+    padding: 8px;
+    background: var(--panel);
+    border-radius: 15px;
+}
+
+.square {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--board-size) / 5);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text);
+    background: var(--square);
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    transition: background 0.1s ease;
+}
+
+.square:hover {
+    background: var(--square-hover);
+}
+
+.square.x, .square.X {
+    color: var(--accent);
+}
+
+.square.o, .square.O {
+    color: var(--o-color);
+}
+
+@media (max-height: 560px) {
+    body {
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 12px;
+    }
+    :root {
+        --board-size: min(80vw, 70vh, 320px);
+    }
+}
+
+#joining:not([hidden]) {
+    gap: 28px;
+}
+
+#joining input[type="text"], #joining button {
+    width: 100%;
+    min-width: 0;
+}
+
+#host, #joinGame {
+    width: calc(min(100%, 460px) - 48px);
+    min-width: 0;
+}
+
+#codeInput {
+    margin-bottom: 15px;
+}

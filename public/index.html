@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="game.css">
+    <title>Naughts & Crosses</title>
+</head>
+<body>
+    <h1 id="text">Loby</h1>
+    <button id="host" onclick="host()">Host Game</button>
+    <button id="joinGame" onclick="join()">Join Game</button>
+    <div id="hosting" hidden>
+        <p>Your game code is: <span id="gameCode"></span></p>
+    </div>
+    <div id="joining" hidden>
+        <input type="text" id="codeInput" placeholder="Game Code" autocomplete="off">
+        <button id="join">Join Game</button>
+        <p id="error"></p>
+    </div>
+    <div id="game" hidden>
+        <div id="container">
+            <div class="square"></div>
+            <div class="square"></div>
+            <div class="square"></div>
+            <div class="square"></div>
+            <div class="square"></div>
+            <div class="square"></div>
+            <div class="square"></div>
+            <div class="square"></div>
+            <div class="square"></div>
+        </div>
+    </div>
+    <button id="playAgain" onclick="playAgain()" hidden>Play Again</button>
+    <p id="waiting" hidden>Waiting for other player...</p>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
