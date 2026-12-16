@@ -20,6 +20,11 @@ function makeCode() {
     return code;
 }
 
+function startRound(code) {
+    const starter = Math.random() < 0.5 ? "X" : "O";
+    io.to(code).emit("playing", { starter });
+}
+
 io.on("connection", socket => {
     socket.on("giveCode", () => {
         let code = makeCode();
@@ -64,15 +69,13 @@ io.on("connection", socket => {
             socket.emit('waiting');
         } else {
             room.rematch.clear();
-            io.to(code).emit('playing', code);
+            startRound(code);
         }
     });
     socket.on('startAgain', () => {
         const code = socket.data.code;
-        const room = rooms[code];
-        let [hostId, guestId] = room.players;
-        io.to(hostId).emit("playing");
-        io.to(guestId).emit("playing");
+        if (!rooms[code]) return;
+        startRound(code);
     });
 });
 

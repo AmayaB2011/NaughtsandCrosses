@@ -35,14 +35,14 @@ socket.on('waiting', () => {
 socket.on('joining', () => {
     socket.emit('startAgain');
 });
-socket.on('playing', () => {
+socket.on('playing', ({ starter }) => {
     document.getElementById('waiting').style.display = 'none';
     document.getElementById('playAgain').style.display = 'none';
     board = ['', '', '', '', '', '', '', '', ''];
-    currentPlayer = 'X';
+    currentPlayer = starter;
     playing = true;
     for (let i = 0; i < 9; i++) document.getElementsByClassName('square')[i].innerText = '';
-    document.getElementById('text').innerText = thisPlayer === 'X' ? "Your turn" : "Other player's turn";
+    document.getElementById('text').innerText = thisPlayer === starter ? "Your turn" : "Other player's turn";
 });
 
 document.getElementById('join').addEventListener('click', () => {
